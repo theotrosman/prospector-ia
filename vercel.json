@@ -1,0 +1,14 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "api/prospector.py": { "maxDuration": 60, "includeFiles": "{api/_lib/**,catalogo.csv}" }
+  },
+  "redirects": [
+    { "source": "/api/_lib/:path*", "destination": "/", "permanent": false },
+    { "source": "/.env", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Referrer-Policy", "value": "same-origin" }] }
+  ]
+}
