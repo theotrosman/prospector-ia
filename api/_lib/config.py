@@ -90,6 +90,16 @@ def con_nombre(text):
 
 
 # Valores por defecto de la configuración editable desde el panel (tabla pr_settings).
+# --- A quién buscar: ejemplo. Cambialo por los rubros que te compran; también se pueden sumar desde Buscar.
+# "búsqueda | Provincia" = solo ahí; sin barra va rotando por todo el país.
+# "productos" son líneas de tu catálogo (categoría o subcategoría), de la más a la menos indicada.
+RUBROS = [
+    {"rubro": "Carnicerías y frigoríficos", "productos": ["Gastronomía"], "buscar": [
+        "cadena de carnicerías", "frigorífico venta mayorista", "fábrica de embutidos artesanales", "distribuidor gastronómico mercado central | Buenos Aires"]},
+    {"rubro": "Bazares gastronómicos", "productos": ["Gastronomía"], "buscar": ["bazar gastronómico", "equipamiento para restaurantes y hoteles"]},
+    {"rubro": "Ferreterías", "productos": ["Herramientas"], "buscar": ["ferretería mayorista", "distribuidora de herramientas"]},
+]
+
 DEFAULT_SETTINGS = {
     "negocio": {
         "nombre": "Mi Empresa",
@@ -137,6 +147,6 @@ DEFAULT_SETTINGS = {
         "campania": "prospeccion",
         "estilo": "diseno",         # diseno = logo, fotos y botones | personal = solo texto corto
         "adjuntar_fotos": True,
-        "productos_por_mail": 3,
+        "productos_por_mail": 1,      # con uno se parece más a un mail escrito a mano que a una publicidad
     },
 }
