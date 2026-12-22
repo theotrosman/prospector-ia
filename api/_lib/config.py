@@ -99,6 +99,16 @@ RUBROS = [
     {"rubro": "Bazares gastronómicos", "productos": ["Gastronomía"], "buscar": ["bazar gastronómico", "equipamiento para restaurantes y hoteles"]},
     {"rubro": "Ferreterías", "productos": ["Herramientas"], "buscar": ["ferretería mayorista", "distribuidora de herramientas"]},
 ]
+# --- Mails de muestra: la IA copia el tono y la forma de estos (no el contenido). Poné los tuyos y cambia cómo escribe.
+EJEMPLOS_MAIL = [
+    ("fábrica de embutidos", "¿Cómo cierran los salames?",
+     "Hola, ¿cómo andan?\n\nVimos que hacen salames y chorizos secos. Nosotros importamos clipeadoras: cierran la tripa con un clip, en lugar de atarla a mano con hilo.\n\n¿Hoy cómo lo hacen?"),
+    ("ferretería mayorista", "Pistolas de impacto",
+     "Buen día.\n\nVimos que les venden a talleres y gomerías. Traemos pistolas de impacto neumáticas de media pulgada, y también los acoples y mangueras que van con ellas.\n\nSi quieren, les mandamos fotos y medidas. ¿Quién ve las compras ahí?"),
+    ("bazar gastronómico con venta a comercios", "Picadoras para comercios",
+     "Buenas, ¿cómo va?\n\nVimos que equipan bares y carnicerías. Traemos picadoras de carne y embutidoras.\n\nSi quieren, les mandamos fotos para ver si les sirve alguna. ¿A quién se las pasamos?"),
+]
+
 
 DEFAULT_SETTINGS = {
     "negocio": {
