@@ -20,8 +20,8 @@ Corre gratis en **Vercel + Supabase + Groq**. El backend es Python sin dependenc
 | **Agenda de clientes** | Tarjetero con tarjetas tipo tarjeta de crédito (Gold / Platinum / Graphite según el puntaje). Pestañas *Sugeridos → Mi agenda → Contactados → Descartados*, que se mueven arrastrando. Estrella para destacar, filtros por rubro, provincia, producto, puntaje y datos de contacto. |
 | **Búsqueda multi‑fuente** | Google Maps (Places API), búsqueda web (Brave o Serper), **datos.gob.ar** (listados públicos de establecimientos), OpenStreetMap, páginas de cámaras y directorios leídas con IA, e importación de CSV/Excel (Claves, BDAR, Index, etc.). Respeta `robots.txt`. |
 | **Análisis con IA** | Por cada empresa: cliente / competidor / descartar, puntaje 0‑100, rubro, por qué la eligió, qué productos le mandaría y el gancho comercial. |
-| **Recolección automática** | Una GitHub Action cada 2 horas suma candidatos nuevos rotando búsquedas y provincias. No contacta a nadie. |
-| **Mails personalizados** | Texto escrito por la IA para cada empresa, con fotos de los productos adjuntas, links a tu web y un botón de WhatsApp con el mensaje ya escrito. Los revisás, los editás y los aprobás. |
+| **Trabaja solo** | Con la campaña prendida busca empresas según cuántas le quedan, escribe, controla cada mail con una segunda IA (si no pasa lo rehace o lo descarta), lo manda a una hora sorteada y hace el seguimiento. El reloj es de Vercel (`crons` en `vercel.json`, entra en el plan gratis) y GitHub Actions queda de respaldo. |
+| **Mails personalizados** | Texto escrito por la IA para cada empresa, con fotos de los productos adjuntas, links a tu web y un botón de WhatsApp con el mensaje ya escrito. Los revisás y aprobás vos, o dejás que lo haga el bot. |
 | **Envío automático** | Arranca apagado. Tiene tope diario, intervalo entre mails, horario, días, seguimiento a los N días y modo "solo lo que apruebo". Detecta respuestas y pedidos de BAJA leyendo la bandeja de entrada (IMAP). |
 | **Competencia** | Lista de competidores detectados y un informe de la IA: quiénes son los más fuertes, dónde están flojos, qué zonas tienen menos competencia y acciones para la semana. |
 | **Simulador** | Probás la IA con empresas ficticias e intereses concretos, generás variantes de mail, mandás pruebas a tu casilla, analizás una web real o armás la respuesta a un cliente. |
@@ -44,7 +44,7 @@ Navegador (index.html + PIN)  ──►  /api/prospector  (Vercel, Python stdlib
    Maps · web · datos.gob.ar   análisis · mails ·         empresas · mails · cola
    OSM · cámaras · webs        informe · simulador        de tareas · ajustes · clicks
             ▲
-   GitHub Actions (cada 2 h) ── recolección automática
+   Vercel Cron (+ GitHub Actions) ── busca, escribe y manda solo
 
 Tu sitio web + js/prospector-tracker.js ──► analytics_events (clicks de los mails)
 ```
@@ -65,7 +65,7 @@ Tu sitio web + js/prospector-tracker.js ──► analytics_events (clicks de lo
 4. **Tu catálogo:** editá `catalogo.csv`, o usá `CATALOGO_URL`, o la tabla `pr_productos`.
 5. **Tu web:** pegá `js/prospector-tracker.js` en tu sitio para medir los clicks de los mails
    (las instrucciones están en el archivo).
-6. **Recolección automática:** en GitHub → Settings → Secrets and variables → Actions, creá el secret
+6. **Que trabaje solo:** cargá `CRON_SECRET` en Vercel y volvé a desplegar; con eso alcanza. De respaldo, en GitHub → Settings → Secrets and variables → Actions, creá el secret
    `CRON_SECRET` (con el mismo valor que en Vercel) y la variable `PROSPECTOR_URL`
    (`https://tu-proyecto.vercel.app/api/prospector?a=cron`).
 7. Entrá, poné el PIN y configurá tu negocio en **Ajustes**.
