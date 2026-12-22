@@ -109,6 +109,16 @@ EJEMPLOS_MAIL = [
      "Buenas, ¿cómo va?\n\nVimos que equipan bares y carnicerías. Traemos picadoras de carne y embutidoras.\n\nSi quieren, les mandamos fotos para ver si les sirve alguna. ¿A quién se las pasamos?"),
 ]
 
+# --- Los textos de los mails, por línea de tu catálogo (subcategoría). Escritos a mano: la IA solo decide a quién, con qué y qué nombrar de ellos.
+# Si una línea no está acá, el mail lo escribe la IA imitando EJEMPLOS_MAIL.
+# art: Las/Los · hace: completa "clipeadoras: ..." · usa: preguntas si lo usarían ellos · vende: por qué les conviene tenerlo si revenden
+LINEAS = {
+    "Clipeadoras": {"que": "clipeadoras", "art": "Las", "detalle": "",
+        "hace": ["cierran la tripa o la bolsa con un clip, en lugar de atarla a mano", "ponen el clip y queda cerrado, sin hilo ni nudos"],
+        "usa": ["¿Hoy cierran a mano o ya usan clip?", "¿Cómo cierran hoy, con hilo o con clip?"],
+        "vende": ["El que compra la máquina después necesita los clips, y también los traemos."], "asunto": ["¿Hilo o clip?", "Cerrar embutidos con clip"]},
+}
+
 
 DEFAULT_SETTINGS = {
     "negocio": {
