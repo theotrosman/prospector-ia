@@ -119,6 +119,9 @@ LINEAS = {
         "vende": ["El que compra la máquina después necesita los clips, y también los traemos."], "asunto": ["¿Hilo o clip?", "Cerrar embutidos con clip"]},
 }
 
+# --- Cómo se muestra cada producto en los mails: {id: ("nombre", "qué hace")}. Los que no están acá los redacta la IA una vez.
+FICHAS = {}
+
 
 DEFAULT_SETTINGS = {
     "negocio": {
