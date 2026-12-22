@@ -99,28 +99,21 @@ RUBROS = [
     {"rubro": "Bazares gastronómicos", "productos": ["Gastronomía"], "buscar": ["bazar gastronómico", "equipamiento para restaurantes y hoteles"]},
     {"rubro": "Ferreterías", "productos": ["Herramientas"], "buscar": ["ferretería mayorista", "distribuidora de herramientas"]},
 ]
-# --- Mails de muestra: la IA copia el tono y la forma de estos (no el contenido). Poné los tuyos y cambia cómo escribe.
-EJEMPLOS_MAIL = [
-    ("fábrica de embutidos", "¿Cómo cierran los salames?",
-     "Hola, ¿cómo andan?\n\nVimos que hacen salames y chorizos secos. Nosotros importamos clipeadoras: cierran la tripa con un clip, en lugar de atarla a mano con hilo.\n\n¿Hoy cómo lo hacen?"),
-    ("ferretería mayorista", "Pistolas de impacto",
-     "Buen día.\n\nVimos que les venden a talleres y gomerías. Traemos pistolas de impacto neumáticas de media pulgada, y también los acoples y mangueras que van con ellas.\n\nSi quieren, les mandamos fotos y medidas. ¿Quién ve las compras ahí?"),
-    ("bazar gastronómico con venta a comercios", "Picadoras para comercios",
-     "Buenas, ¿cómo va?\n\nVimos que equipan bares y carnicerías. Traemos picadoras de carne y embutidoras.\n\nSi quieren, les mandamos fotos para ver si les sirve alguna. ¿A quién se las pasamos?"),
-]
-
 # --- Los textos de los mails, por línea de tu catálogo (subcategoría). Escritos a mano: la IA solo decide a quién, con qué y qué nombrar de ellos.
-# Si una línea no está acá, el mail lo escribe la IA imitando EJEMPLOS_MAIL.
-# art: Las/Los · hace: completa "clipeadoras: ..." · usa: preguntas si lo usarían ellos · vende: por qué les conviene tenerlo si revenden
+# giro: cómo se presentan · hace: qué hace la línea · modelos: qué hay · vende: se agrega cuando la empresa revende · segun: producto a mostrar según lo que hacen ellos
 LINEAS = {
-    "Clipeadoras": {"que": "clipeadoras", "art": "Las", "detalle": "",
-        "hace": ["cierran la tripa o la bolsa con un clip, en lugar de atarla a mano", "ponen el clip y queda cerrado, sin hilo ni nudos"],
-        "usa": ["¿Hoy cierran a mano o ya usan clip?", "¿Cómo cierran hoy, con hilo o con clip?"],
-        "vende": ["El que compra la máquina después necesita los clips, y también los traemos."], "asunto": ["¿Hilo o clip?", "Cerrar embutidos con clip"]},
+    "Clipeadoras": {"que": "clipeadoras", "giro": "distribuidores de maquinaria e insumos para la industria alimenticia", "modelos": "Contamos también con los clips correspondientes.",
+        "hace": ["Las clipeadoras cierran embutidos, bolsas y redes con un clip metálico, en reemplazo del atado manual con hilo."], "vende": "Al tratarse de un equipo que utiliza clips, el cliente que lo incorpora luego repone el insumo."},
 }
+GIRO = "distribuidores de herramientas e insumos industriales"  # para las líneas que no están arriba
 
 # --- Cómo se muestra cada producto en los mails: {id: ("nombre", "qué hace")}. Los que no están acá los redacta la IA una vez.
 FICHAS = {}
+
+
+# --- Competencia: tus líneas que delatan a otro vendedor de lo mismo, y cómo reconocerlas en su web.
+COMPITE = {"clipeadora": r"clip(?:p?e)?adoras?\b", "embutidora": r"embutidoras?\b", "picadora de carne": r"picadoras?\b", "pistola de impacto": r"(?:pistolas?|llaves?) (?:de )?impacto", "compresor de aire": r"compresor(?:es)? de aire"}
+COMPITE_NUCLEO = ("clipeadora",)  # con una sola de estas ya alcanza
 
 
 DEFAULT_SETTINGS = {
