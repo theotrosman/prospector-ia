@@ -111,6 +111,16 @@ GIRO = "distribuidores de herramientas e insumos industriales"  # para las líne
 FICHAS = {}
 
 
+# --- Sentido común del filtro: casos ya resueltos que la IA usa de vara. Los que corregís desde el panel se suman solos.
+CASOS = [
+    ("Distribuidora para carnicerías que ya vende embutidoras, picadoras y clipeadoras", "compite", "ya vende las mismas máquinas"),
+    ("Fábrica de chacinados: salames, jamones y chorizos propios", "si", "las usaría todos los días"),
+    ("Vende tripas y especias para embutidos, sin máquinas", "si", "se las revendería a sus clientes"),
+    ("Mayorista de bebidas y almacén", "no", "no procesa nada ni les vende a los que procesan"),
+    ("Portal, revista, cámara empresaria o blog del rubro", "no", "no compra máquinas"),
+]
+DESTACADOS = [2, 5, 6, 7, 9]  # ids de tu catálogo: uno por línea, para que la IA elija con qué escribirle a cada uno
+
 # --- Competencia: tus líneas que delatan a otro vendedor de lo mismo, y cómo reconocerlas en su web.
 COMPITE = {"clipeadora": r"clip(?:p?e)?adoras?\b", "embutidora": r"embutidoras?\b", "picadora de carne": r"picadoras?\b", "pistola de impacto": r"(?:pistolas?|llaves?) (?:de )?impacto", "compresor de aire": r"compresor(?:es)? de aire"}
 COMPITE_NUCLEO = ("clipeadora",)  # con una sola de estas ya alcanza
@@ -161,6 +171,7 @@ DEFAULT_SETTINGS = {
         "dias": [0, 1, 2, 3, 4],
         "seguimiento_dias": 5,
         "campania": "prospeccion",
+        "exigencia": "exigente",    # filtro antes de escribirle a alguien: normal | exigente | muy_exigente
         "estilo": "diseno",         # diseno = logo, fotos y botones | personal = solo texto corto
         "adjuntar_fotos": True,
         "productos_por_mail": 1,      # con uno se parece más a un mail escrito a mano que a una publicidad
