@@ -17,7 +17,7 @@ Corre gratis en **Vercel + Supabase + Groq**. El backend es Python sin dependenc
 
 | | |
 |---|---|
-| **Agenda de clientes** | Tarjetero con tarjetas tipo tarjeta de crédito (Gold / Platinum / Graphite según el puntaje). Pestañas *Sugeridos → Mi agenda → Contactados → Descartados*, que se mueven arrastrando. Estrella para destacar, filtros por rubro, provincia, producto, puntaje y datos de contacto. |
+| **Agenda de clientes** | Una tarjeta por empresa, y el color dice en qué anda: verde (nueva), plateada (ya le escribimos), dorada (respondió) y negra (cliente). Se dan vuelta para ver lo último que pasó, se destacan con una estrella y se filtran por rubro, provincia, producto, puntaje y datos de contacto. |
 | **Búsqueda multi‑fuente** | fichas de Google Maps ciudad por ciudad (con Serper, gratis y sin tarjeta, o con Places API), búsqueda web (Brave o Serper), **datos.gob.ar** (listados públicos de establecimientos), OpenStreetMap, páginas de cámaras y directorios leídas con IA, e importación de CSV/Excel (Claves, BDAR, Index, etc.). Respeta `robots.txt`. |
 | **Contactos que faltan** | Si de una empresa solo se sabe el nombre y la ciudad, busca su ficha de Google, su web y lo que tenga publicado para conseguir mail y teléfono. Ante la duda de si es la misma empresa, no guarda nada. |
 | **Análisis con IA** | Por cada empresa: cliente / competidor / descartar, puntaje 0‑100, rubro, por qué la eligió, qué productos le mandaría y el gancho comercial. |
@@ -32,7 +32,7 @@ Corre gratis en **Vercel + Supabase + Groq**. El backend es Python sin dependenc
 | **Tarjetas que cuentan algo** | El color dice en qué punto está cada contacto: verde (nueva), plateada (ya le escribiste), dorada (respondió) y negra (te compró). Se dan vuelta y muestran la última nota y qué sigue. |
 | **Buscar en las notas** | "compró embutidora", "respondieron" o "interesados" traen las tarjetas que corresponden, y cada una muestra por qué apareció. No gasta IA. |
 | **Carpetas** | Cada tarjeta se arrastra a una carpeta o se guarda con un toque. |
-| **Una guía en pantalla** | Da consejos según lo que estás viendo y te muestra dónde tocar. Se puede silenciar. |
+| **Un ayudante al que se le pregunta** | En todas las pantallas. Contesta cómo se usa algo, a quién conviene escribirle o qué significan los números, mirando lo que tenés en pantalla y tus datos, y te lleva al lugar. Los teléfonos y mails se tapan antes de mandar la pregunta a la IA. Sin cupo de IA contesta con el manual. |
 | **Competencia** | Lista de competidores detectados y un informe de la IA: quiénes son los más fuertes, dónde están flojos, qué zonas tienen menos competencia y acciones para la semana. |
 | **Simulador** | Probás la IA con empresas ficticias e intereses concretos, generás variantes de mail, mandás pruebas a tu casilla, analizás una web real o armás la respuesta a un cliente. |
 | **Estadísticas** | Clicks desde cada mail, productos que vieron, consultas por WhatsApp por empresa y por producto, respuestas y bajas. Filtra bots y escáneres de mail. |

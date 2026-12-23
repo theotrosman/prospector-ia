@@ -80,6 +80,12 @@ TZ_OFFSET_H = -3  # Argentina
 BOT_NOMBRE = env("BOT_NOMBRE", "")  # cómo se llama el bot en el panel; vacío = "el bot". Nunca aparece en los mails
 
 
+# Quién puede preguntarle al bot desde el resto del panel (además de quien entró con el PIN): el mail con el que se inicia sesión en Supabase
+PANEL_ADMIN = [x.strip().lower() for x in env("PANEL_ADMIN", "").split(",") if x.strip()]
+# Lo que el bot sabe del resto del panel (api/_lib/ayuda.py tiene lo de Prospección). [clave] = pestaña a la que puede llevar
+GUIA_PANEL = ""
+
+
 def con_nombre(text):
     """"El bot está dormido" -> "EBoti está dormido"."""
     if not BOT_NOMBRE:
