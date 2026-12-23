@@ -93,7 +93,10 @@ create index if not exists ae_mail_idx on analytics_events (created_at desc) whe
 alter table analytics_events enable row level security;
 -- Tu web (anon) solo puede INSERTAR; leer, solo la API con la clave secreta.
 drop policy if exists "analytics public insert" on analytics_events;
-create policy "analytics public insert" on analytics_events for insert to anon, authenticated with check (true);
+-- un visitante solo puede mandar eventos con forma de evento
+create policy "analytics public insert" on analytics_events for insert to anon, authenticated with check (
+  type ~ '^[a-z_]{3,30}$' and coalesce(session_id, '') ~ '^[A-Za-z0-9_-]{0,64}$' and coalesce(visitor_id, '') ~ '^[A-Za-z0-9_-]{0,64}$'
+  and jsonb_typeof(meta) = 'object' and pg_column_size(meta) <= 4096);
 
 -- =====================================================================
 --  La recolección automática la dispara GitHub Actions cada 2 horas

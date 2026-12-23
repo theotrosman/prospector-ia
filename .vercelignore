@@ -1,0 +1,9 @@
+# Archivos de trabajo: están en el repo pero no tienen por qué poder abrirse desde la web
+/supabase
+/scripts
+/docs
+/*.md
+/.github
+/.local
+/.env
+/.env.*
